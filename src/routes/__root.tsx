@@ -8,6 +8,8 @@ import WorkOSProvider from '../integrations/workos/provider'
 
 import ConvexProvider from '../integrations/convex/provider'
 
+import PostHogIntegrationProvider from '../integrations/posthog/provider'
+
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -42,23 +44,25 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        <WorkOSProvider>
-          <ConvexProvider>
-            <Header />
-            {children}
-            <TanStackDevtools
-              config={{
-                position: 'bottom-right',
-              }}
-              plugins={[
-                {
-                  name: 'Tanstack Router',
-                  render: <TanStackRouterDevtoolsPanel />,
-                },
-              ]}
-            />
-          </ConvexProvider>
-        </WorkOSProvider>
+        <PostHogIntegrationProvider>
+          <WorkOSProvider>
+            <ConvexProvider>
+              <Header />
+              {children}
+              <TanStackDevtools
+                config={{
+                  position: 'bottom-right',
+                }}
+                plugins={[
+                  {
+                    name: 'Tanstack Router',
+                    render: <TanStackRouterDevtoolsPanel />,
+                  },
+                ]}
+              />
+            </ConvexProvider>
+          </WorkOSProvider>
+        </PostHogIntegrationProvider>
         <Scripts />
       </body>
     </html>
